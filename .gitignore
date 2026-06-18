@@ -1,0 +1,19 @@
+# Configurações locais
+.claude/
+
+# Backups
+*.bak
+*.backup
+*.bak2
+*.bak3
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Ambiente
+.env
+.env.local

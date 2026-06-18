@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Cup Travel 2026 — Agência de Viagens</title>
+    <meta name="description" content="Especialistas em levar você para a maior Copa do Mundo da história em 2026 nos EUA, Canadá e México.">
+
+    <link rel="icon" type="image/svg+xml" href="src/assets/images/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+
+    <link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body>
+
+<div class="loader" id="pageLoader">
+    <div class="loader-content">
+        <div class="loader-logo">
+            <span class="loader-logo-text">WCT</span>
+            <span class="loader-logo-year">2026</span>
+        </div>
+        <div class="loader-progress">
+            <div class="loader-progress-bar" id="loaderProgressBar"></div>
+        </div>
+        <div class="loader-status" id="loaderStatus" data-i18n="loader_loading">Carregando...</div>
+    </div>
+    <div class="loader-particles" id="loaderParticles"></div>
+</div>
+
+<div class="cursor" id="cursor">
+    <div class="cursor-ball">
+        <img src="src/assets/images/bola.svg" alt="Football Cursor" class="cursor-image">
+    </div>
+</div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<header>
+    <nav class="nav" id="nav">
+    <div class="container nav-inner">
+        <a href="#" class="nav-logo" data-hover>
+            <img src="src/assets/images/copa2.svg" alt="WCT 2026 Logo" class="logo-image">
+        </a>
+        <div class="nav-links">
+            <a href="#sobre" class="nav-link" data-hover><span>Sobre</span></a>
+            <a href="#destinos" class="nav-link" data-hover><span>Destinos</span></a>
+            <a href="#pacotes" class="nav-link" data-hover><span>Pacotes</span></a>
+            <a href="#galeria" class="nav-link" data-hover><span>Galeria</span></a>
+            <a href="#depoimentos" class="nav-link" data-hover><span>Depoimentos</span></a>
+
+            <div class="lang-selector" id="langSelector">
+                <button class="lang-btn" id="langBtn" aria-label="Selecionar idioma" data-i18n-attr="aria-label" data-i18n-key="aria_select_language" data-hover>
+                    <svg class="lang-globe" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M2 12h20M12 2c2.5 2.5 4 5.5 4 10s-1.5 7.5-4 10c-2.5-2.5-4-5.5-4-10s1.5-7.5 4-10z" stroke="currentColor" stroke-width="2"/></svg>
+                    <span class="lang-current">PT</span>
+                    <svg class="lang-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="lang-dropdown" id="langDropdown">
+                    <div class="lang-dropdown-header" data-i18n="lang_header">Selecione o idioma</div>
+                    <a href="#" class="lang-option active" data-lang="pt">
+                        <span class="lang-flag">🇧🇷</span>
+                        <span class="lang-name" data-i18n="lang_name_pt">Português</span>
+                        <span class="lang-check iconify" data-icon="solar:check-circle-bold"></span>
+                    </a>
+                    <a href="#" class="lang-option" data-lang="en">
+                        <span class="lang-flag">🇺🇸</span>
+                        <span class="lang-name" data-i18n="lang_name_en">English</span>
+                        <span class="lang-check iconify" data-icon="solar:check-circle-bold"></span>
+                    </a>
+                    <a href="#" class="lang-option" data-lang="es">
+                        <span class="lang-flag">🇪🇸</span>
+                        <span class="lang-name" data-i18n="lang_name_es">Español</span>
+                        <span class="lang-check iconify" data-icon="solar:check-circle-bold"></span>
+                    </a>
+                    <a href="#" class="lang-option" data-lang="fr">
+                        <span class="lang-flag">🇫🇷</span>
+                        <span class="lang-name" data-i18n="lang_name_fr">Français</span>
+                        <span class="lang-check iconify" data-icon="solar:check-circle-bold"></span>
+                    </a>
+                    <a href="#" class="lang-option" data-lang="de">
+                        <span class="lang-flag">🇩🇪</span>
+                        <span class="lang-name" data-i18n="lang_name_de">Deutsch</span>
+                        <span class="lang-check iconify" data-icon="solar:check-circle-bold"></span>
+                    </a>
+                    <a href="#" class="lang-option" data-lang="it">
+                        <span class="lang-flag">🇮🇹</span>
+                        <span class="lang-name" data-i18n="lang_name_it">Italiano</span>
+                        <span class="lang-check iconify" data-icon="solar:check-circle-bold"></span>
+                    </a>
+                    <a href="#" class="lang-option" data-lang="ja">
+                        <span class="lang-flag">🇯🇵</span>
+                        <span class="lang-name" data-i18n="lang_name_ja">日本語</span>
+                        <span class="lang-check iconify" data-icon="solar:check-circle-bold"></span>
+                    </a>
+                    <a href="#" class="lang-option" data-lang="zh">
+                        <span class="lang-flag">🇨🇳</span>
+                        <span class="lang-name" data-i18n="lang_name_zh">中文</span>
+                        <span class="lang-check iconify" data-icon="solar:check-circle-bold"></span>
+                    </a>
+                </div>
+            </div>
+
+            <button class="nav-cta open-modal" data-hover>
+                <span class="cta-shimmer"></span>
+                <span class="cta-text">Reservar</span>
+            </button>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu" data-hover>
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+    <div class="nav-progress" id="navProgress"></div>
+</nav>
+
+<div class="nav-mobile-overlay" id="navMobile">
+    <div class="mobile-nav-content">
+        <a href="#sobre" class="mobile-nav-link" data-hover><span>Sobre</span></a>
+        <a href="#destinos" class="mobile-nav-link" data-hover><span>Destinos</span></a>
+        <a href="#pacotes" class="mobile-nav-link" data-hover><span>Pacotes</span></a>
+        <a href="#galeria" class="mobile-nav-link" data-hover><span>Galeria</span></a>
+        <a href="#depoimentos" class="mobile-nav-link" data-hover><span>Depoimentos</span></a>
+
+        <div class="mobile-lang-selector">
+            <div class="mobile-lang-header">
+                <span class="iconify" data-icon="solar:globe-bold"></span>
+                <span data-i18n="mobile_lang_header">Idioma</span>
+            </div>
+            <div class="mobile-lang-grid">
+                <a href="#" class="mobile-lang-option active" data-lang="pt" data-i18n="lang_name_pt">🇧🇷 Português</a>
+                <a href="#" class="mobile-lang-option" data-lang="en" data-i18n="lang_name_en">🇺🇸 English</a>
+                <a href="#" class="mobile-lang-option" data-lang="es" data-i18n="lang_name_es">🇪🇸 Español</a>
+                <a href="#" class="mobile-lang-option" data-lang="fr" data-i18n="lang_name_fr">🇫🇷 Français</a>
+                <a href="#" class="mobile-lang-option" data-lang="de" data-i18n="lang_name_de">🇩🇪 Deutsch</a>
+                <a href="#" class="mobile-lang-option" data-lang="it" data-i18n="lang_name_it">🇮🇹 Italiano</a>
+                <a href="#" class="mobile-lang-option" data-lang="ja" data-i18n="lang_name_ja">🇯🇵 日本語</a>
+                <a href="#" class="mobile-lang-option" data-lang="zh" data-i18n="lang_name_zh">🇨🇳 中文</a>
+            </div>
+        </div>
+
+        <button class="mobile-nav-cta open-modal" data-hover>Reservar Agora</button>
+    </div>
+    <div class="mobile-nav-bg"></div>
+</div>
+</header>
+
+<main>
+
+<section class="hero" id="hero">
+    <div class="hero-bg">
+        <video class="hero-bg-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&q=80&w=1920">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-city-traffic-at-night-11-large.mp4" type="video/mp4">
+        </video>
+        <div class="hero-bg-overlay"></div>
+        <div class="hero-bg-particles" id="heroParticles"></div>
+    </div>
+    <div class="hero-content">
+        <div class="container">
+            <div class="hero-tag" data-animate="fade-up">
+                <span class="tag-icon">
+                    <span class="iconify" data-icon="solar:ticket-bold"></span>
+                </span>
+                <span class="tag-text">Especialistas em Turismo Esportivo</span>
+            </div>
+            <h1 class="hero-title" data-animate="fade-up" data-delay="100">
+                Viva a emoção da<br>
+                <span class="title-highlight">maior Copa do Mundo</span>
+            </h1>
+            <p class="hero-description" data-animate="fade-up" data-delay="200">
+                Levamos você para o centro da ação nos Estados Unidos, Canadá e México.
+                Garanta seu passaporte para momentos históricos em 2026 com pacotes que
+                unem turismo, conforto e paixão pelo futebol.
+            </p>
+            <div class="hero-actions" data-animate="fade-up" data-delay="300">
+                <button class="btn-hero open-modal" id="heroBtn" data-hover>
+                    <span class="btn-hero-text">Ver Pacotes</span>
+                    <span class="btn-hero-icon">
+                        <span class="iconify" data-icon="solar:arrow-right-linear"></span>
+                    </span>
+                    <span class="btn-hero-bg"></span>
+                </button>
+                <a href="#sobre" class="btn btn-secondary" data-hover>
+                    <span class="btn-icon">
+                        <span class="iconify" data-icon="solar:info-circle-bold"></span>
+                    </span>
+                    <span>Conheça a Agência</span>
+                </a>
+            </div>
+            <div class="hero-stats" data-animate="fade-up" data-delay="400">
+                <div class="hero-stat">
+                    <span class="stat-number" data-count="48">0</span>
+                    <span class="stat-suffix"></span>
+                    <span class="stat-label">Seleções na Copa 2026</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="stat-number" data-count="10000">0</span>
+                    <span class="stat-suffix">+</span>
+                    <span class="stat-label">Torcedores Satisfeitos</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="stat-number" data-count="3">0</span>
+                    <span class="stat-suffix"></span>
+                    <span class="stat-label">Países Sede</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="scroll-divider-wrapper">
+    <div class="hero-scroll-indicator" data-animate="fade-up" data-delay="500">
+        <span class="scroll-text">Role para explorar</span>
+        <div class="scroll-line">
+            <div class="scroll-dot"></div>
+        </div>
+    </div>
+
+    <div class="section-divider" data-animate="draw-line">
+        <div class="divider-line"></div>
+        <div class="divider-icon">
+            <span class="iconify" data-icon="solar:soccer-bold"></span>
+        </div>
+        <div class="divider-line"></div>
+    </div>
+</div>
+
+<section class="philosophy section" id="sobre">
+    <div class="container">
+        <div class="philosophy-grid">
+            <div class="philosophy-image" data-animate="reveal-left">
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&q=80&w=1600" alt="Estádio da Copa do Mundo 2026" data-i18n-attr="alt" data-i18n-key="alt_estadio_copa" loading="lazy">
+                    <div class="image-overlay"></div>
+                </div>
+                <div class="image-badge">
+                    <span class="badge-year">2026</span>
+                    <span class="badge-text">Copa do Mundo</span>
+                </div>
+            </div>
+            <div class="philosophy-content" data-animate="reveal-right">
+                <div class="section-badge">
+                    <span class="badge-line"></span>
+                    <span class="badge-text">Nossa Missão</span>
+                </div>
+                <h2 class="section-title">
+                    A jornada da sua <em class="title-accent">vida</em>
+                </h2>
+                <blockquote class="philosophy-quote">
+                    <span class="quote-mark">"</span>
+                    <p>O futebol é o idioma universal. Nós garantimos que sua única preocupação seja <span class="highlight">viver intensamente</span> cada lance.</p>
+                </blockquote>
+                <p class="philosophy-desc">
+                    A World Cup Travel 2026 nasceu da união entre turismo de alto padrão e a paixão pelo futebol.
+                    Conectamos as 16 cidades-sede da América do Norte aos corações dos torcedores,
+                    criando itinerários sob medida que vão além dos 90 minutos.
+                </p>
+                <div class="philosophy-features">
+                    <div class="feature-card" data-hover>
+                        <div class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20h0a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2z"/><path d="M18 20h0a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"/><path d="M2 12h6"/><path d="M22 12h-6"/></svg>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Logística Integrada</h4>
+                            <p>Voos, hospedagem e traslados entre EUA, Canadá e México. Tudo pensado para o máximo conforto.</p>
+                        </div>
+                        <div class="feature-arrow">
+                            <span class="iconify" data-icon="solar:arrow-right-linear"></span>
+                        </div>
+                    </div>
+                    <div class="feature-card" data-hover>
+                        <div class="feature-icon">
+                            <span class="iconify" data-icon="solar:ticket-bold"></span>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Acesso Garantido</h4>
+                            <p>Assistência completa para aquisição de ingressos e Hospitality, garantindo sua cadeira nos maiores clássicos.</p>
+                        </div>
+                        <div class="feature-arrow">
+                            <span class="iconify" data-icon="solar:arrow-right-linear"></span>
+                        </div>
+                    </div>
+                    <div class="feature-card" data-hover>
+                        <div class="feature-icon">
+                            <span class="iconify" data-icon="solar:map-point-wave-bold"></span>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Turismo de Imersão</h4>
+                            <p>Conheça os pontos turísticos icônicos das cidades-sede em roteiros guiados por especialistas locais.</p>
+                        </div>
+                        <div class="feature-arrow">
+                            <span class="iconify" data-icon="solar:arrow-right-linear"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="destinations section" id="destinos">
+    <div class="container">
+        <div class="section-header" data-animate="fade-up">
+            <div class="section-badge">
+                <span class="badge-line"></span>
+                <span class="badge-text">Explore as Sedes</span>
+            </div>
+            <h2 class="section-title">
+                Pontos Turísticos <em class="title-accent">Imperdíveis</em>
+            </h2>
+            <p class="section-desc">
+                Entre um jogo e outro, vivencie o melhor que a América do Norte tem a oferecer
+                com nossos roteiros culturais inclusos.
+            </p>
+        </div>
+        <div class="destinations-grid">
+            <div class="destination-card" data-hover data-animate="fade-up" data-delay="0">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1605130284535-11dd9eedc58a?auto=format&fit=crop&q=80&w=800" alt="Estátua da Liberdade" loading="lazy">
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-content">
+                    <span class="card-location">
+                        <span class="iconify" data-icon="solar:map-point-bold"></span>
+                        Nova York, EUA
+                    </span>
+                    <h3>Estátua da Liberdade</h3>
+                    <p>Um ícone de Nova York, cidade que sediará a grande Final da Copa de 2026.</p>
+                    <div class="card-footer">
+                        <span class="card-tag">Final</span>
+                        <span class="card-link" data-hover>
+                            <span>Explorar</span>
+                            <span class="iconify" data-icon="solar:arrow-right-linear"></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="destination-card" data-hover data-animate="fade-up" data-delay="100">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1542223616-9de9adb5e3e8?auto=format&fit=crop&q=80&w=800" alt="Seattle" loading="lazy">
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-content">
+                    <span class="card-location">
+                        <span class="iconify" data-icon="solar:map-point-bold"></span>
+                        Seattle, EUA
+                    </span>
+                    <h3>Space Needle</h3>
+                    <p>Da Pacific Northwest ao coração do mundial:Seattle sediará jogos da fase de grupos e oitavas de final.</p>
+                    <div class="card-footer">
+                        <span class="card-tag">Aventura</span>
+                        <span class="card-link" data-hover>
+                            <span>Explorar</span>
+                            <span class="iconify" data-icon="solar:arrow-right-linear"></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="destination-card" data-hover data-animate="fade-up" data-delay="200">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1535498730771-e735b998cd64?auto=format&fit=crop&q=80&w=800" alt="Miami" loading="lazy">
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-content">
+                    <span class="card-location">
+                        <span class="iconify" data-icon="solar:map-point-bold"></span>
+                        Miami, EUA
+                    </span>
+                    <h3>South Beach</h3>
+                    <p>Sol, mar e futebol: Miami é uma das sedes confirmadas para jogos da Copa de 2026.</p>
+                    <div class="card-footer">
+                        <span class="card-tag">Natureza</span>
+                        <span class="card-link" data-hover>
+                            <span>Explorar</span>
+                            <span class="iconify" data-icon="solar:arrow-right-linear"></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="destination-card" data-hover data-animate="fade-up" data-delay="300">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1517090504586-fde19ea6066f?auto=format&fit=crop&q=80&w=800" alt="CN Tower" loading="lazy">
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-content">
+                    <span class="card-location">
+                        <span class="iconify" data-icon="solar:map-point-bold"></span>
+                        Toronto, CAN
+                    </span>
+                    <h3>CN Tower</h3>
+                    <p>Celebre o Canadá assistindo ao mundial com vistas panorâmicas incomparáveis.</p>
+                    <div class="card-footer">
+                        <span class="card-tag">Oitavas</span>
+                        <span class="card-link" data-hover>
+                            <span>Explorar</span>
+                            <span class="iconify" data-icon="solar:arrow-right-linear"></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="destination-card" data-hover data-animate="fade-up" data-delay="400">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1518105779142-d975f22f1b0a?auto=format&fit=crop&q=80&w=800" alt="Cidade do México" loading="lazy">
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-content">
+                    <span class="card-location">
+                        <span class="iconify" data-icon="solar:map-point-bold"></span>
+                        Cidade do México, MEX
+                    </span>
+                    <h3>Estádio Azteca</h3>
+                    <p>Cenário da cerimônia de abertura e do jogo inaugural da Copa do Mundo de 2026.</p>
+                    <div class="card-footer">
+                        <span class="card-tag">Cultura</span>
+                        <span class="card-link" data-hover>
+                            <span>Explorar</span>
+                            <span class="iconify" data-icon="solar:arrow-right-linear"></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="destination-card" data-hover data-animate="fade-up" data-delay="500">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1522163182402-834f871fd851?auto=format&fit=crop&q=80&w=800" alt="Guadalajara" loading="lazy">
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-content">
+                    <span class="card-location">
+                        <span class="iconify" data-icon="solar:map-point-bold"></span>
+                        Guadalajara, MEX
+                    </span>
+                    <h3>Tlaquepaque</h3>
+                    <p>Encanto colonial e futebol: Guadalajara é uma das três cidades-sede do México na Copa 2026.</p>
+                    <div class="card-footer">
+                        <span class="card-tag">Relax</span>
+                        <span class="card-link" data-hover>
+                            <span>Explorar</span>
+                            <span class="iconify" data-icon="solar:arrow-right-linear"></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="marquee-section" data-animate="fade">
+    <div class="marquee-track">
+        <div class="marquee-group">
+            <span class="marquee-item">Nova York</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Los Angeles</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Cidade do México</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Toronto</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Miami</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Dallas</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Vancouver</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Guadalajara</span>
+            <span class="marquee-dot"></span>
+        </div>
+        <div class="marquee-group">
+            <span class="marquee-item">Nova York</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Los Angeles</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Cidade do México</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Toronto</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Miami</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Dallas</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Vancouver</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">Guadalajara</span>
+            <span class="marquee-dot"></span>
+        </div>
+    </div>
+</div>
+
+<section class="packages section" id="pacotes">
+    <div class="container">
+        <div class="section-header" data-animate="fade-up">
+            <div class="section-badge">
+                <span class="badge-line"></span>
+                <span class="badge-text">Vivencie a Magia</span>
+            </div>
+            <h2 class="section-title">
+                Nossos <em class="title-accent">Pacotes</em> de Viagem
+            </h2>
+            <p class="section-desc">
+                Escolha como você quer acompanhar a Copa. Cuidamos de hotéis de alto padrão,
+                traslados e roteiros premium.
+            </p>
+        </div>
+        <div class="packages-grid">
+            <div class="package-card package-featured" data-hover data-animate="fade-up" data-delay="0">
+                <div class="package-badge">Mais Popular</div>
+                <div class="package-image">
+                    <img src="https://images.unsplash.com/photo-1485871981521-5b1fd3805eee?auto=format&fit=crop&q=80&w=1600" alt="Pacote Ouro - Nova York" data-i18n-attr="alt" data-i18n-key="alt_pacote_ouro" loading="lazy">
+                    <div class="package-overlay"></div>
+                </div>
+                <div class="package-content">
+                    <div class="package-tags">
+                        <span class="package-tag">EUA</span>
+                        <span class="package-tag">Fase Final</span>
+                    </div>
+                    <h3 class="package-title">Pacote Ouro</h3>
+                    <p class="package-desc">Acompanhe as semifinais e a grande Final em Nova York. Inclui hospedagem 5 estrelas em Manhattan e transfers VIP.</p>
+                    <div class="package-features">
+                        <div class="package-feature">
+                            <span class="iconify" data-icon="solar:check-circle-bold"></span>
+                            <span>Hospedagem 5 Estrelas</span>
+                        </div>
+                        <div class="package-feature">
+                            <span class="iconify" data-icon="solar:check-circle-bold"></span>
+                            <span>Ingressos Final + Semifinais</span>
+                        </div>
+                        <div class="package-feature">
+                            <span class="iconify" data-icon="solar:check-circle-bold"></span>
+                            <span>Transfer VIP Privativo</span>
+                        </div>
+                    </div>
+                    <div class="package-footer">
+                        <div class="package-price">
+                            <span class="price-from">A partir de</span>
+                            <span class="price-value">R$ 45.000</span>
+                            <span class="price-period">/ pessoa</span>
+                        </div>
+                        <button class="package-btn open-modal" data-hover data-package="ouro">
+                            <span>Reservar Agora</span>
+                            <span class="iconify" data-icon="solar:arrow-right-linear"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="package-card" data-hover data-animate="fade-up" data-delay="150">
+                <div class="package-image">
+                    <img src="https://images.unsplash.com/photo-1518391846015-55a9cc003b25?auto=format&fit=crop&q=80&w=1600" alt="Pacote Prata - Cidade do México" data-i18n-attr="alt" data-i18n-key="alt_pacote_prata" loading="lazy">
+                    <div class="package-overlay"></div>
+                </div>
+                <div class="package-content">
+                    <div class="package-tags">
+                        <span class="package-tag">México</span>
+                        <span class="package-tag">Abertura</span>
+                    </div>
+                    <h3 class="package-title">Pacote Prata</h3>
+                    <p class="package-desc">Viva o calor latino na cerimônia de abertura na Cidade do México e jogos da fase de grupos.</p>
+                    <div class="package-features">
+                        <div class="package-feature">
+                            <span class="iconify" data-icon="solar:check-circle-bold"></span>
+                            <span>Hospedagem Premium</span>
+                        </div>
+                        <div class="package-feature">
+                            <span class="iconify" data-icon="solar:check-circle-bold"></span>
+                            <span>Ingressos Abertura + Grupos</span>
+                        </div>
+                        <div class="package-feature">
+                            <span class="iconify" data-icon="solar:check-circle-bold"></span>
+                            <span>Roteiro Cultural Incluso</span>
+                        </div>
+                    </div>
+                    <div class="package-footer">
+                        <div class="package-price">
+                            <span class="price-from">A partir de</span>
+                            <span class="price-value">R$ 28.000</span>
+                            <span class="price-period">/ pessoa</span>
+                        </div>
+                        <button class="package-btn open-modal" data-hover data-package="prata">
+                            <span>Reservar Agora</span>
+                            <span class="iconify" data-icon="solar:arrow-right-linear"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="package-card" data-hover data-animate="fade-up" data-delay="300">
+                <div class="package-image">
+                    <img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&q=80&w=1600" alt="Pacote Bronze - Toronto" data-i18n-attr="alt" data-i18n-key="alt_pacote_bronze" loading="lazy">
+                    <div class="package-overlay"></div>
+                </div>
+                <div class="package-content">
+                    <div class="package-tags">
+                        <span class="package-tag">Canadá</span>
+                        <span class="package-tag">Oitavas</span>
+                    </div>
+                    <h3 class="package-title">Pacote Bronze</h3>
+                    <p class="package-desc">Acompanhe os emocionantes jogos mata-mata em Toronto e Vancouver.</p>
+                    <div class="package-features">
+                        <div class="package-feature">
+                            <span class="iconify" data-icon="solar:check-circle-bold"></span>
+                            <span>Hospedagem 4 Estrelas</span>
+                        </div>
+                        <div class="package-feature">
+                            <span class="iconify" data-icon="solar:check-circle-bold"></span>
+                            <span>Ingressos Oitavas + Quartas</span>
+                        </div>
+                        <div class="package-feature">
+                            <span class="iconify" data-icon="solar:check-circle-bold"></span>
+                            <span>Passeio Niagara Falls</span>
+                        </div>
+                    </div>
+                    <div class="package-footer">
+                        <div class="package-price">
+                            <span class="price-from">A partir de</span>
+                            <span class="price-value">R$ 25.000</span>
+                            <span class="price-period">/ pessoa</span>
+                        </div>
+                        <button class="package-btn open-modal" data-hover data-package="bronze">
+                            <span>Reservar Agora</span>
+                            <span class="iconify" data-icon="solar:arrow-right-linear"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="process section" id="process">
+    <div class="container">
+        <div class="section-header" data-animate="fade-up">
+            <div class="section-badge">
+                <span class="badge-line"></span>
+                <span class="badge-text">Sua Jornada</span>
+            </div>
+            <h2 class="section-title">
+                Roteiro <em class="title-accent">Tranquilo</em>
+            </h2>
+        </div>
+        <div class="process-timeline">
+            <div class="process-line"></div>
+            <div class="process-step" data-animate="fade-up" data-delay="0">
+                <div class="step-number">01</div>
+                <div class="step-content">
+                    <div class="step-icon">
+                        <span class="iconify" data-icon="solar:calendar-bold"></span>
+                    </div>
+                    <h4>Escolha seu Pacote</h4>
+                    <p>Nossa equipe te ajuda a definir as cidades, fases do torneio e o padrão de hotelaria que mais combina com seu estilo.</p>
+                </div>
+            </div>
+            <div class="process-step" data-animate="fade-up" data-delay="150">
+                <div class="step-number">02</div>
+                <div class="step-content">
+                    <div class="step-icon">
+                        <span class="iconify" data-icon="solar:magic-stick-bold"></span>
+                    </div>
+                    <h4>Personalize</h4>
+                    <p>Deseja ver o Grand Canyon? Assistir a shows locais? Incluímos experiências extras ao seu itinerário de base.</p>
+                </div>
+            </div>
+            <div class="process-step" data-animate="fade-up" data-delay="300">
+                <div class="step-number">03</div>
+                <div class="step-content">
+                    <div class="step-icon">
+                        <span class="iconify" data-icon="solar:document-text-bold"></span>
+                    </div>
+                    <h4>Prepare-se</h4>
+                    <p>Cuidamos de vistos, seguros e todas as burocracias de passagens. Tudo organizado com meses de antecedência.</p>
+                </div>
+            </div>
+            <div class="process-step" data-animate="fade-up" data-delay="450">
+                <div class="step-number">04</div>
+                <div class="step-content">
+                    <div class="step-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+                    </div>
+                    <h4>Embarque</h4>
+                    <p>Com nossa equipe de apoio local 24h, você só precisa vestir a camisa e torcer rumo à glória.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="gallery section" id="galeria">
+    <div class="container">
+        <div class="section-header" data-animate="fade-up">
+            <div class="section-badge">
+                <span class="badge-line"></span>
+                <span class="badge-text">Nossos Cenários</span>
+            </div>
+            <h2 class="section-title">
+                Galeria: <em class="title-accent">Cidades-Sede</em>
+            </h2>
+            <p class="section-desc">
+                Clique nas imagens para ampliar e descobrir as metrópoles que vibrarão
+                com o Mundial de 2026.
+            </p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item" data-hover data-animate="fade-up" data-delay="0">
+                <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&q=80&w=800" alt="Nova York" loading="lazy">
+                <div class="gallery-overlay">
+                    <span class="gallery-location">
+                        <span class="iconify" data-icon="solar:map-point-bold"></span>
+                        Nova York, EUA
+                    </span>
+                    <span class="gallery-zoom">
+                        <span class="iconify" data-icon="solar:zoom-in-linear"></span>
+                    </span>
+                </div>
+            </div>
+            <div class="gallery-item" data-hover data-animate="fade-up" data-delay="100">
+                <img src="https://images.unsplash.com/photo-1444723121867-7a241cacace9?auto=format&fit=crop&q=80&w=800" alt="Los Angeles" loading="lazy">
+                <div class="gallery-overlay">
+                    <span class="gallery-location">
+                        <span class="iconify" data-icon="solar:map-point-bold"></span>
+                        Los Angeles, EUA
+                    </span>
+                    <span class="gallery-zoom">
+                        <span class="iconify" data-icon="solar:zoom-in-linear"></span>
+                    </span>
+                </div>
+            </div>
+            <div class="gallery-item" data-hover data-animate="fade-up" data-delay="200">
+                <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&q=80&w=800" alt="Toronto" loading="lazy">
+                <div class="gallery-overlay">
+                    <span class="gallery-location">
+                        <span class="iconify" data-icon="solar:map-point-bold"></span>
+                        Toronto, CAN
+                    </span>
+                    <span class="gallery-zoom">
+                        <span class="iconify" data-icon="solar:zoom-in-linear"></span>
+                    </span>
+                </div>
+            </div>
+            <div class="gallery-item" data-hover data-animate="fade-up" data-delay="300">
+                <img src="https://images.unsplash.com/photo-1518105779142-d975f22f1b0a?auto=format&fit=crop&q=80&w=800" alt="Cidade do México" loading="lazy">
+                <div class="gallery-overlay">
+                    <span class="gallery-location">
+                        <span class="iconify" data-icon="solar:map-point-bold"></span>
+                        Cidade do México, MEX
+                    </span>
+                    <span class="gallery-zoom">
+                        <span class="iconify" data-icon="solar:zoom-in-linear"></span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="testimonials section" id="depoimentos">
+    <div class="container">
+        <div class="section-header" data-animate="fade-up">
+            <div class="section-badge">
+                <span class="badge-line"></span>
+                <span class="badge-text">Depoimentos</span>
+            </div>
+            <h2 class="section-title">
+                O que dizem os <em class="title-accent">Torcedores</em>
+            </h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card" data-hover data-animate="fade-up" data-delay="0">
+                <div class="testimonial-quote">
+                    <span class="quote-icon iconify" data-icon="solar:quote-right-bold"></span>
+                </div>
+                <div class="testimonial-stars">
+                    <span class="iconify" data-icon="solar:star-bold"></span>
+                    <span class="iconify" data-icon="solar:star-bold"></span>
+                    <span class="iconify" data-icon="solar:star-bold"></span>
+                    <span class="iconify" data-icon="solar:star-bold"></span>
+                    <span class="iconify" data-icon="solar:star-bold"></span>
+                </div>
+                <p class="testimonial-text">
+                    "Viajei para a Copa do Catar com a WCT e o serviço foi impecável. Traslados pontuais,
+                    guias bilíngues e hotéis luxuosos. Já reservei meu pacote para a final em NY em 2026!"
+                </p>
+                <div class="testimonial-author">
+                    <img class="author-avatar" src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=320&q=80" alt="Marcos R.">
+                    <div class="author-details">
+                        <div class="author-top">
+                            <h5>Marcos R.</h5>
+                            <span class="verified-badge">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L3.5 6.5V11.5C3.5 16.45 7.06 20.91 11.5 22L12 22L12.5 22C16.94 20.91 20.5 16.45 20.5 11.5V6.5L12 2Z"/></svg>
+                                Verificado
+                            </span>
+                        </div>
+                        <p class="author-role">Empresário</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card" data-hover data-animate="fade-up" data-delay="150">
+                <div class="testimonial-quote">
+                    <span class="quote-icon iconify" data-icon="solar:quote-right-bold"></span>
+                </div>
+                <div class="testimonial-stars">
+                    <span class="iconify" data-icon="solar:star-bold"></span>
+                    <span class="iconify" data-icon="solar:star-bold"></span>
+                    <span class="iconify" data-icon="solar:star-bold"></span>
+                    <span class="iconify" data-icon="solar:star-bold"></span>
+                    <span class="iconify" data-icon="solar:star-bold"></span>
+                </div>
+                <p class="testimonial-text">
+                    "Para o México 2026, escolhi o Pacote Prata. O atendimento foi fora de série.
+                    Ter a certeza de ingressos e suporte torna a experiência focada apenas na diversão."
+                </p>
+                <div class="testimonial-author">
+                    <img class="author-avatar" src="https://images.unsplash.com/photo-1641288883869-c463bc6c2a58?w=320&q=80" alt="Joana Carvalho">
+                    <div class="author-details">
+                        <div class="author-top">
+                            <h5>Joana Carvalho</h5>
+                            <span class="verified-badge">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L3.5 6.5V11.5C3.5 16.45 7.06 20.91 11.5 22L12 22L12.5 22C16.94 20.91 20.5 16.45 20.5 11.5V6.5L12 2Z"/></svg>
+                                Verificado
+                            </span>
+                        </div>
+                        <p class="author-role">Médica</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card" data-hover data-animate="fade-up" data-delay="300">
+                <div class="testimonial-quote">
+                    <span class="quote-icon iconify" data-icon="solar:quote-right-bold"></span>
+                </div>
+                <div class="testimonial-stars">
+                    <span class="iconify" data-icon="solar:star-bold"></span>
+                    <span class="iconify" data-icon="solar:star-bold"></span>
+                    <span class="iconify" data-icon="solar:star-bold"></span>
+                    <span class="iconify" data-icon="solar:star-bold"></span>
+                    <span class="iconify" data-icon="solar:star-bold"></span>
+                </div>
+                <p class="testimonial-text">
+                    "Poder combinar as belezas do Canadá com o melhor do futebol mundial é um sonho.
+                    Os roteiros culturais antes das partidas agregam um valor inestimável à viagem."
+                </p>
+                <div class="testimonial-author">
+                    <img class="author-avatar" src="https://images.unsplash.com/photo-1639986162505-c9bcccfc9712?w=320&q=80" alt="Lucas Silva">
+                    <div class="author-details">
+                        <div class="author-top">
+                            <h5>Lucas Silva</h5>
+                            <span class="verified-badge">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L3.5 6.5V11.5C3.5 16.45 7.06 20.91 11.5 22L12 22L12.5 22C16.94 20.91 20.5 16.45 20.5 11.5V6.5L12 2Z"/></svg>
+                                Verificado
+                            </span>
+                        </div>
+                        <p class="author-role">Arquiteto</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="awards section" data-animate="fade">
+    <div class="container">
+        <div class="awards-grid">
+            <div class="award-item" data-hover data-animate="scale" data-delay="0">
+                <div class="award-icon">
+                    <span class="iconify" data-icon="solar:cup-star-bold"></span>
+                </div>
+                <span class="award-text">Prêmio Turismo Esportivo</span>
+            </div>
+            <div class="award-item" data-hover data-animate="scale" data-delay="100">
+                <div class="award-icon">
+                    <span class="iconify" data-icon="solar:medal-ribbons-star-bold"></span>
+                </div>
+                <span class="award-text">Certificado CADASTUR</span>
+            </div>
+            <div class="award-item" data-hover data-animate="scale" data-delay="200">
+                <div class="award-icon">
+                    <span class="iconify" data-icon="solar:verified-check-bold"></span>
+                </div>
+                <span class="award-text">Certificado IATA</span>
+            </div>
+            <div class="award-item" data-hover data-animate="scale" data-delay="300">
+                <div class="award-icon">
+                    <span class="iconify" data-icon="solar:earth-bold"></span>
+                </div>
+                <span class="award-text">Cobertura Global</span>
+            </div>
+            <div class="award-item" data-hover data-animate="scale" data-delay="400">
+                <div class="award-icon">
+                    <span class="iconify" data-icon="solar:star-circle-bold"></span>
+                </div>
+                <span class="award-text">Agência 5 Estrelas</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section" id="contact">
+    <div class="cta-bg">
+        <div class="cta-bg-image"></div>
+        <div class="cta-bg-overlay"></div>
+    </div>
+    <div class="container">
+        <div class="cta-content" data-animate="fade-up">
+            <div class="cta-badge">
+                <span class="iconify" data-icon="solar:soccer-bold"></span>
+                <span>Inscrições Abertas</span>
+            </div>
+            <h2 class="cta-title">
+                Sua jornada começa <em class="title-accent">aqui</em>
+            </h2>
+            <p class="cta-desc">
+                Os pacotes são limitados. Garanta sua experiência na maior Copa do Mundo da história,
+                com logística completa, ingressos oficiais e suporte 24h em todos os países-sede.
+            </p>
+            <div class="cta-actions">
+                <button class="btn-primary-lg open-modal" data-hover>
+                    <span class="btn-icon">
+                        <span class="iconify" data-icon="solar:calendar-bold"></span>
+                    </span>
+                    <span class="btn-text">Agendar uma Consulta</span>
+                    <span class="btn-arrow">
+                        <span class="iconify" data-icon="solar:arrow-right-linear"></span>
+                    </span>
+                </button>
+                <a href="mailto:ola@wct2026.com" class="cta-link" data-hover>
+                    <span class="iconify" data-icon="solar:mail-bold"></span>
+                    <span>ola@wct2026.com</span>
+                </a>
+            </div>
+            <div class="cta-trust">
+                <span class="trust-item">
+                    <span class="iconify" data-icon="solar:shield-check-bold"></span>
+                    <span>Pagamento Seguro</span>
+                </span>
+                <span class="trust-item">
+                    <span class="iconify" data-icon="solar:headphones-bold"></span>
+                    <span>Suporte 24/7</span>
+                </span>
+                <span class="trust-item">
+                    <span class="iconify" data-icon="solar:lock-bold"></span>
+                    <span>Dados Protegidos</span>
+                </span>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-main">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="footer-logo" data-hover>
+                        <img src="src/assets/images/copa1.svg" alt="WCT 2026 Logo" class="logo-image">
+                    </a>
+                    <p class="footer-desc">
+                        Levando você para a Copa do Mundo 2026 com toda a experiência,
+                        segurança e suporte em EUA, Canadá e México.
+                    </p>
+                    <div class="footer-social">
+                        <a href="https://www.instagram.com/wct2026" target="_blank" class="social-link" data-hover aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                        <a href="https://www.facebook.com/wct2026" target="_blank" class="social-link" data-hover aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                        <a href="https://www.tiktok.com/@wct2026" target="_blank" class="social-link" data-hover aria-label="TikTok">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"></path></svg>
+                        </a>
+                        <a href="mailto:ola@wct2026.com" class="social-link" data-hover aria-label="E-mail">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-title">Agência</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" data-hover>Nossa História</a></li>
+                        <li><a href="#" data-hover>A Equipe</a></li>
+                        <li><a href="#" data-hover>Seguros de Viagem</a></li>
+                        <li><a href="#" data-hover>Imprensa</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-title">Serviços</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" data-hover>Ingressos Oficiais</a></li>
+                        <li><a href="#" data-hover>Hospedagem 5 Estrelas</a></li>
+                        <li><a href="#" data-hover>Roteiros Culturais</a></li>
+                        <li><a href="#" data-hover>Concierge 24/7</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-title">Contato</h4>
+                    <ul class="footer-links">
+                        <li><a href="mailto:ola@wct2026.com" data-hover>ola@wct2026.com</a></li>
+                        <li><a href="tel:+551199990000" data-hover>+55 (11) 9999-0000</a></li>
+                        <li><a href="#" data-hover data-i18n="footer_address">São Paulo, Brasil</a></li>
+                        <li><a href="#" class="highlight" data-hover>Agendar Atendimento</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container">
+            <div class="footer-bottom-content">
+                <p class="copyright">© 2026 World Cup Travel. Todos os direitos reservados.</p>
+                <div class="footer-legal">
+                    <a href="#" data-hover>Política de Privacidade</a>
+                    <span class="separator">•</span>
+                    <a href="#" data-hover>Termos de Serviço</a>
+                    <span class="separator">•</span>
+                    <a href="#" data-hover>Acessibilidade</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<div class="modal-overlay-full" id="bookingModal">
+    <div class="modal-container">
+        <div class="modal-header">
+            <h3 class="modal-title">Reserve seu Pacote</h3>
+            <button class="modal-close" data-hover>&times;</button>
+        </div>
+        <form class="modal-form" id="bookingForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">Nome Completo</label>
+                    <input type="text" id="name" name="name" required placeholder="Seu nome completo" data-i18n-placeholder="modal_name_ph">
+                    <span class="input-border"></span>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" required placeholder="seu@email.com" data-i18n-placeholder="modal_email_ph">
+                    <span class="input-border"></span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="phone">Telefone</label>
+                <input type="tel" id="phone" name="phone" placeholder="(00) 00000-0000" data-i18n-placeholder="modal_phone_ph">
+                <span class="input-border"></span>
+            </div>
+            <div class="form-group">
+                <label for="package">Pacote Desejado</label>
+                <select id="package" name="package" required>
+                    <option value="" disabled selected>Selecione um pacote</option>
+                    <option value="ouro">Pacote Ouro: A Final (EUA)</option>
+                    <option value="prata">Pacote Prata: Abertura (México)</option>
+                    <option value="bronze">Pacote Bronze: Oitavas (Canadá)</option>
+                    <option value="personalizado">Roteiro Personalizado</option>
+                </select>
+                <span class="input-border"></span>
+            </div>
+            <div class="form-group">
+                <label for="passengers">Número de Passageiros</label>
+                <input type="number" id="passengers" name="passengers" min="1" required placeholder="1">
+                <span class="input-border"></span>
+            </div>
+            <div class="form-group form-group-full">
+                <label for="message">Mensagem (opcional)</label>
+                <textarea id="message" name="message" rows="4" placeholder="Conte-nos sobre suas expectativas, datas preferidas ou necessidades especiais..." data-i18n-placeholder="modal_message_ph"></textarea>
+                <span class="input-border"></span>
+            </div>
+            <button type="submit" class="btn-submit" data-hover>
+                <span class="btn-text">Enviar Reserva</span>
+                <span class="btn-icon">
+                    <span class="iconify" data-icon="solar:paper-plane-bold"></span>
+                </span>
+                <span class="btn-loader"></span>
+            </button>
+        </form>
+    </div>
+</div>
+
+<div class="lightbox" id="lightbox">
+    <button class="lightbox-close" data-hover>&times;</button>
+    <img class="lightbox-image" id="lightboxImg" src="" alt="Imagem ampliada" data-i18n-attr="alt" data-i18n-key="alt_lightbox">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<button class="back-to-top" id="backToTop" data-hover aria-label="Voltar ao topo" data-i18n-attr="aria-label" data-i18n-key="aria_back_to_top">
+    <span class="iconify" data-icon="solar:arrow-up-linear"></span>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12/dist/ScrollTrigger.min.js"></script>
+<script src="src/js/translations.js"></script>
+<script src="src/js/main.js"></script>
+</body>
+</html>
